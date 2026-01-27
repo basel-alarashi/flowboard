@@ -1,0 +1,10 @@
+{
+  "compilerOptions": {
+    "baseUrl": ".",
+    "ignoreDeprecations": "6.0",
+    "esModuleInterop": true,
+    "paths": {
+      "@flowboard/shared": ["packages/shared/src"]
+    }
+  }
+}

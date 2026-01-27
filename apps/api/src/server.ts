@@ -1,6 +1,7 @@
-import express, { type Application, type Request, type Response} from 'express';
+import express, { type Application, type Request, type Response } from 'express';
 // import cors from 'cors';
 import dotenv from 'dotenv';
+import { TaskStatus } from '@flowboard/shared';
 
 dotenv.config();
 
@@ -15,5 +16,5 @@ app.get('/api/health', (req: Request, res: Response) => {
 });
 
 app.listen(PORT, () => {
-  console.log(`Server running on port ${PORT}`);
+  console.log(`Server running on port ${PORT} ${TaskStatus.TODO}`);
 });
