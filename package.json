@@ -3,13 +3,20 @@
   "private": true,
   "scripts": {
     "build": "turbo run build",
+    "back-dev": "nodemon --watch apps/api/src --exec ts-node apps/api/src/server.ts",
     "dev": "turbo run dev",
     "lint": "turbo run lint",
     "format": "prettier --write \"**/*.{ts,tsx,md}\"",
     "check-types": "turbo run check-types"
   },
   "devDependencies": {
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "@types/node": "^25.0.10",
+    "@types/sequelize": "^4.28.20",
+    "nodemon": "^3.1.11",
     "prettier": "^3.7.4",
+    "ts-node": "^10.9.2",
     "turbo": "^2.7.6",
     "typescript": "5.9.2"
   },
@@ -20,5 +27,11 @@
   "workspaces": [
     "apps/*",
     "packages/*"
-  ]
+  ],
+  "dependencies": {
+    "dotenv": "^17.2.3",
+    "express": "^5.2.1",
+    "mysql2": "^3.16.2",
+    "sequelize": "^6.37.7"
+  }
 }
