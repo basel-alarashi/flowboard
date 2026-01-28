@@ -1,4 +1,5 @@
-import { DataTypes, Model, Optional } from 'sequelize';
+import { DataTypes, Optional } from 'sequelize';
+import {Model} from 'sequelize';
 import { sequelize } from '../config/database';
 import { UserRole } from '@flowboard/shared';
 
