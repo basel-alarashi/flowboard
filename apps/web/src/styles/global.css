@@ -1,0 +1,17 @@
+@import url(./tokens.css);
+@import url(./dark.theme.css);
+@import url(./light.theme.css);
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100dvh;
+    max-width: 100dvw;
+    font-family: 'Inter', sans-serif;
+    overflow: hidden;
+}

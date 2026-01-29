@@ -27,20 +27,26 @@ export async function loginUser(email: string, password: string) {
 }
 
 export async function registerUser(input: RegisterRequestDTO) {
-    const { email, name, password } = input;
-    const existingUser = await User.findOne({ where: { email } });
+  const { email, name, password } = input;
+  const existingUser = await User.findOne({ where: { email } });
 
-    if (existingUser) {
-        throw new Error('EMAIL_ALREADY_EXISTS');
-    }
+  if (existingUser) {
+    throw new Error('EMAIL_ALREADY_EXISTS');
+  }
 
-    const passwordHash = await hashPassword(password);
+  const passwordHash = await hashPassword(password);
 
-    const user = await User.create({
-        email,
-        name,
-        passwordHash,
-    });
+  const user = await User.create({
+    email,
+    name,
+    passwordHash,
+  });
 
-    return user;
+  return user;
+}
+
+export async function getMe(id: string) {
+  const user = await User.findOne({ where: { id } });
+
+  return user;
 }

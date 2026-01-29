@@ -1,7 +1,8 @@
 import type { Request, Response } from 'express';
-import { registerUser, loginUser } from './auth.service';
+import { registerUser, loginUser, getMe } from './auth.service';
 import type { RegisterRequestDTO, ApiResponse, AuthResponseDTO } from '@flowboard/shared';
 import { User } from '../../models/user.model';
+import { AuthenticatedRequest } from '../../middlewares/auth.middleware';
 
 const MSG = 'EMAIL_ALREADY_EXISTS';
 
@@ -71,4 +72,10 @@ export async function login(
       },
     });
   }
+}
+
+export async function me(req: AuthenticatedRequest, res: Response) {
+  const user = await getMe(req.user?.userId!);
+
+  res.json({ success: true, data: user });
 }
