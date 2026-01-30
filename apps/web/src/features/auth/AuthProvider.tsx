@@ -10,9 +10,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
     useEffect(() => {
         const token = tokenStorage.get();
-        console.log(token);
         if (!token) {
-            console.log('No token!');
             setIsLoading(false);
             return;
         }
@@ -20,7 +18,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         const fetchData = async () => {
             try {
                 const res = await getMe() as ApiResponse<User>;
-                console.log(res);
                 setUser(res.data!);
             } catch (error) {
                 console.log(error);

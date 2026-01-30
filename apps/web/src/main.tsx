@@ -4,7 +4,6 @@ import './styles/global.css'
 import App from './App.tsx';
 
 function applySystemTheme() {
-  console.log('Main', window.matchMedia('(prefers-color-scheme: dark)').matches);
   const prefersDark = window.matchMedia(
     '(prefers-color-scheme: dark)'
   ).matches;
