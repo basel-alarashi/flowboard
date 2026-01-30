@@ -4,12 +4,17 @@ import AuthLayout from './layouts/AuthLayout';
 import Login from './pages/auth/Login';
 import Register from './pages/auth/Register';
 import { ProtectedRoute } from './ProtectedRoute';
+import Home from './pages/auth/Home';
 
 const routes = [
   {
     path: '/',
     element: <AuthLayout><Outlet /></AuthLayout>,
     children: [
+      {
+        path: '/',
+        element: <Home />
+      },
       {
         path: '/login',
         element: <Login />

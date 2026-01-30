@@ -74,7 +74,7 @@ a {
 }
 
 .auth-container form {
-    width: 360px;
+    width: var(--form-width);
     display: flex;
     flex-direction: column;
     gap: var(--padding-2);
@@ -139,14 +139,19 @@ a {
 }
 
 .iconed-input i {
-    width: 25px;
-    height: 25px;
+    width: var(--icon-width);
+    height: var(--icon-width);
     border-radius: 50%;
-    background-color: #625FFF;
+    color: #625FFF;
     margin-right: var(--padding-1);
     position: absolute;
     top: 50%;
     right: 0;
     transform: translateY(-50%);
     cursor: pointer;
+}
+
+.form-error {
+    font-size: var(--x-small);
+    color: var(--secondary-red);
 }
