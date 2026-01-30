@@ -1,0 +1,24 @@
+:root {
+    /* DIMENSIONS */
+    --body-width: 100dvw;
+    --body-height: 100dvh;
+    /* FONT SIZES */
+    --xx-large: 48px;
+    -x-large: 32px;
+    --large: 24px;
+    --medium: 20px;
+    --small: 16px;
+    --x-small: 12px;
+    --xx-small: 8px;
+    /* CORNER RADIUS */
+    --radius-1: 6px;
+    --radius-2: 12px;
+    --radius-3: 18px;
+    --radius-4: 24px;
+    /* SPACING */
+    --padding-1: 8px;
+    --padding-2: 12px;
+    --padding-3: 16px;
+    --padding-4: 24px;
+    --padding-5: 32px;
+}

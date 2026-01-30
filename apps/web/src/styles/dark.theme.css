@@ -1,0 +1,8 @@
+[data-theme='dark'] {
+    --body-bg: var(--black-100);
+    --body-fg: var(--white-100);
+    --login-bg: var(--black-80);
+    --login-fg: var(--white-100);
+    --input-placeholder: var(--white-40);
+    --input-focus: var(--white-100);
+}

@@ -1,17 +1,33 @@
-import { createBrowserRouter, RouterProvider } from 'react-router-dom';
+import { createBrowserRouter, Outlet, RouterProvider } from 'react-router-dom';
+import AppLayout from './layouts/AppLayout';
+import AuthLayout from './layouts/AuthLayout';
+import Login from './pages/auth/Login';
+import Register from './pages/auth/Register';
+import { ProtectedRoute } from './ProtectedRoute';
 
 const routes = [
   {
     path: '/',
-    element: <div>Home</div>
+    element: <AuthLayout><Outlet /></AuthLayout>,
+    children: [
+      {
+        path: '/login',
+        element: <Login />
+      },
+      {
+        path: '/register',
+        element: <Register />
+      },
+    ]
   },
   {
-    path: '/login',
-    element: <div>Login</div>
-  },
-  {
-    path: '/register',
-    element: <div>Register</div>
+    element: <ProtectedRoute><AppLayout><Outlet /></AppLayout></ProtectedRoute>,
+    children: [
+      {
+        path: '/boards',
+        element: <div>Boards</div>
+      }
+    ]
   }
 ];
 

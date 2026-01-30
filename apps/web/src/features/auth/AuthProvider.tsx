@@ -35,6 +35,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
     const value = {
         user,
+        setUser,
         isAuthenticated: !!user,
         isLoading,
     };
