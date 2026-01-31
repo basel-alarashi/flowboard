@@ -1,4 +1,4 @@
-import { createContext } from 'react';
+import { createContext, useContext } from 'react';
 import type { User } from '@flowboard/shared';
 
 export interface AuthState {
@@ -6,6 +6,10 @@ export interface AuthState {
   setUser: React.Dispatch<React.SetStateAction<User | null>>;
   isAuthenticated: boolean;
   isLoading: boolean;
+  login: (token: string) => void;
+  logout: () => void;
 }
 
 export const AuthContext = createContext<AuthState | null>(null);
+
+export const useAuth = () => useContext(AuthContext);

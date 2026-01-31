@@ -1,4 +1,4 @@
-import { useAuth } from './features/auth/AuthContext';
+import { useAuth } from './features/auth/auth.context';
 import { Navigate } from 'react-router-dom';
 
 export function ProtectedRoute({ children }: { children: React.ReactNode }) {

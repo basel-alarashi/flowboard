@@ -8,26 +8,33 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     const [user, setUser] = useState<User | null>(null);
     const [isLoading, setIsLoading] = useState(true);
 
-    useEffect(() => {
+    async function hydrate() {
         const token = tokenStorage.get();
-        if (!token) {
+        if (!token) return setIsLoading(false);
+
+        try {
+            const res = await getMe() as ApiResponse<User>;
+            setUser(res.data!);
+        } catch (error) {
+            console.log(error);
+            tokenStorage.clear();
+        } finally {
             setIsLoading(false);
-            return;
         }
+    }
 
-        const fetchData = async () => {
-            try {
-                const res = await getMe() as ApiResponse<User>;
-                setUser(res.data!);
-            } catch (error) {
-                console.log(error);
-                tokenStorage.clear();
-            } finally {
-                setIsLoading(false);
-            }
-        };
+    function login(token: string) {
+        tokenStorage.set(token);
+        hydrate();
+    }
 
-        fetchData();
+    function logout() {
+        tokenStorage.clear();
+        setUser(null);
+    }
+
+    useEffect(() => {
+        hydrate();
     }, []);
 
     const value = {
@@ -35,6 +42,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         setUser,
         isAuthenticated: !!user,
         isLoading,
+        login,
+        logout
     };
 
     return (

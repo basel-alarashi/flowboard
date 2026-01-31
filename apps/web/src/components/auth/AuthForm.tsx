@@ -4,6 +4,7 @@ import { NavLink } from 'react-router';
 import { HideIcon, ShowIcon } from '../../assets/Icons';
 import { validateEmail } from '../../utils/emailValidator';
 import { validatePassword } from '../../utils/passwordValidator';
+import Loader from '../ui/Loader';
 
 type LoginSubmitHandler = (data: LoginRequestDTO) => void;
 type RegisterSubmitHandler = (data: RegisterRequestDTO) => void;
@@ -22,34 +23,47 @@ const AuthForm = ({
     const [formData, setFormData] = useState<RegisterRequestDTO>(initialState);
     const [error, setError] = useState(initialState);
     const [showPassword, setShowPassword] = useState<boolean>(false);
+    const [clicked, setClicked] = useState<boolean>(false);
 
     const onChange = (e: React.ChangeEvent<HTMLInputElement>) => setFormData(prev => ({
         ...prev,
         [e.target!.name!]: e.target.value
     }));
 
-    const submitHandler = (e: React.FormEvent<HTMLFormElement>) => {
+    const submitHandler = async (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
+        setClicked(true);
         setError(initialState);
-        const timeout = setTimeout(() => {
-            if (!formData.name) {
-                setError(prev => ({ ...prev, name: 'Name field is required!' }));
-                return;
-            }
-            const emailError = validateEmail(formData.email);
-            if (!emailError.isValid) {
-                setError(prev => ({ ...prev, email: emailError.error }));
-                return;
-            }
-            const passwordError = validatePassword(formData.password);
-            if (!passwordError.isValid) {
-                setError(prev => ({ ...prev, password: passwordError.error }));
-                return;
-            }
-            onSubmit(formData);
-        }, 1000);
 
-        return () => clearTimeout(timeout);
+        await new Promise(resolve => setTimeout(resolve, 1000));
+
+        if (register && !formData.name) {
+            setError(prev => ({ ...prev, name: 'Name field is required!' }));
+            setClicked(false);
+            return;
+        }
+
+        const emailError = validateEmail(formData.email);
+        if (!emailError.isValid) {
+            setError(prev => ({ ...prev, email: emailError.error }));
+            setClicked(false);
+            return;
+        }
+
+        const passwordError = validatePassword(formData.password);
+        if (register && !passwordError.isValid) {
+            setError(prev => ({ ...prev, password: passwordError.error }));
+            setClicked(false);
+            return;
+        }
+
+        try {
+            await onSubmit(formData);
+        } catch (error) {
+            console.log(error);
+        } finally {
+            setClicked(false);
+        }
     };
 
     return (
@@ -58,19 +72,19 @@ const AuthForm = ({
             {register
                 ? <div className='form-item'>
                     <label htmlFor='name'>User Name</label>
-                    <input id='name' type="text" name='name' value={formData.name} onChange={onChange} />
+                    <input autoComplete='off' id='name' type="text" name='name' value={formData.name} onChange={onChange} />
                     <span className='form-error'>{error.name}</span>
                 </div>
                 : null}
             <div className='form-item'>
                 <label htmlFor='email'>Email</label>
-                <input id='email' type="text" name='email' value={formData.email} onChange={onChange} />
+                <input autoComplete='off' id='email' type="text" name='email' value={formData.email} onChange={onChange} />
                 <span className='form-error'>{error.email}</span>
             </div>
             <div className='form-item'>
                 <label htmlFor='password'>Password</label>
                 <div className='iconed-input'>
-                    <input id='password' type={showPassword ? "text" : "password"}
+                    <input autoComplete='off' id='password' type={showPassword ? "text" : "password"}
                         name='password'
                         value={formData.password}
                         onChange={onChange} />
@@ -80,7 +94,7 @@ const AuthForm = ({
                 </div>
                 <span className='form-error'>{error.password}</span>
             </div>
-            <input type='submit' value='Submit' />
+            <button type='submit'>{clicked ? <Loader color='var(--white-100)' /> : 'Submit'}</button>
             <NavLink to={register ? '/login' : '/register'}>{register ? "Already" : "Don't"} have an account</NavLink>
         </form>
     );
