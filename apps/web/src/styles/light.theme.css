@@ -8,4 +8,5 @@
     --layout-bg: #F2F5F4;
     --layout-border: var(--black-10);
     --header-btn-hover: var(--black-20);
+    --logo-fg: var(--secondary-purple-a);
 }

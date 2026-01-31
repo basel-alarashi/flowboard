@@ -31,7 +31,19 @@ const routes = [
       {
         path: '/boards',
         element: <div>Boards</div>
-      }
+      },
+      {
+        path: '/dashboard',
+        element: <div>Dashboard</div>
+      },
+      {
+        path: '/boards/new',
+        element: <div>New Board</div>
+      },
+      {
+        path: '/dashboard/new',
+        element: <div>New Dashboard</div>
+      },
     ]
   }
 ];

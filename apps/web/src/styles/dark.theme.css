@@ -10,4 +10,6 @@
     --header-btn-hover: var(--white-20);
     --tooltip-bg: var(--white-80);
     --tooltip-fg: var(--black-100);
+    --logo-fg: var(--secondary-purple-b);
+    --link-active-color: var(--secondary-blue-b);
 }

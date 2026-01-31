@@ -25,8 +25,8 @@ const Header = () => {
                         : 'dark theme'
                 } onClick={toggleTheme}>
                     {theme === 'dark'
-                        ? <LightThemeIcon style={{ width: 24, height: 24 }} />
-                        : <DarkThemeIcon style={{ width: 24, height: 24 }} />}
+                        ? <LightThemeIcon className='header-icon' />
+                        : <DarkThemeIcon className='header-icon' />}
                 </button>
                 <button className='header-btn' data-title='logout' onClick={auth ? auth.logout : () => { }}>
                     <LogoutIcon style={{ transform: 'rotate(90deg)', width: 24, height: 24 }} />
