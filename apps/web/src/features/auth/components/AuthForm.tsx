@@ -1,10 +1,10 @@
 import type { LoginRequestDTO, RegisterRequestDTO } from '@flowboard/shared';
 import { useState } from 'react';
 import { NavLink } from 'react-router';
-import { HideIcon, ShowIcon } from '../../assets/Icons';
-import { validateEmail } from '../../utils/emailValidator';
-import { validatePassword } from '../../utils/passwordValidator';
-import Loader from '../ui/Loader';
+import { validateEmail } from '../../../utils/emailValidator';
+import { validatePassword } from '../../../utils/passwordValidator';
+import Loader from '../../../components/ui/Loader';
+import AuthFormItem from './AuthFormItem';
 
 type LoginSubmitHandler = (data: LoginRequestDTO) => void;
 type RegisterSubmitHandler = (data: RegisterRequestDTO) => void;
@@ -22,7 +22,6 @@ const AuthForm = ({
 }) => {
     const [formData, setFormData] = useState<RegisterRequestDTO>(initialState);
     const [error, setError] = useState(initialState);
-    const [showPassword, setShowPassword] = useState<boolean>(false);
     const [clicked, setClicked] = useState<boolean>(false);
 
     const onChange = (e: React.ChangeEvent<HTMLInputElement>) => setFormData(prev => ({
@@ -51,7 +50,7 @@ const AuthForm = ({
         }
 
         const passwordError = validatePassword(formData.password);
-        if (register && !passwordError.isValid) {
+        if (!passwordError.isValid) {
             setError(prev => ({ ...prev, password: passwordError.error }));
             setClicked(false);
             return;
@@ -70,30 +69,31 @@ const AuthForm = ({
         <form onSubmit={submitHandler}>
             <h1>{register ? 'Register' : 'Login'}</h1>
             {register
-                ? <div className='form-item'>
-                    <label htmlFor='name'>User Name</label>
-                    <input autoComplete='off' id='name' type="text" name='name' value={formData.name} onChange={onChange} />
-                    <span className='form-error'>{error.name}</span>
-                </div>
+                ? <AuthFormItem
+                    type='text'
+                    name='name'
+                    value={formData.name}
+                    label='User Name'
+                    placeholder='Enter you name'
+                    onChange={onChange}
+                    error={error.name} />
                 : null}
-            <div className='form-item'>
-                <label htmlFor='email'>Email</label>
-                <input autoComplete='off' id='email' type="text" name='email' value={formData.email} onChange={onChange} />
-                <span className='form-error'>{error.email}</span>
-            </div>
-            <div className='form-item'>
-                <label htmlFor='password'>Password</label>
-                <div className='iconed-input'>
-                    <input autoComplete='off' id='password' type={showPassword ? "text" : "password"}
-                        name='password'
-                        value={formData.password}
-                        onChange={onChange} />
-                    <i onClick={() => setShowPassword(prev => !prev)}>
-                        {showPassword ? <HideIcon /> : <ShowIcon />}
-                    </i>
-                </div>
-                <span className='form-error'>{error.password}</span>
-            </div>
+            <AuthFormItem
+                type='text'
+                name='email'
+                value={formData.email}
+                label='Email'
+                placeholder='Enter your email'
+                onChange={onChange}
+                error={error.email} />
+            <AuthFormItem
+                type='password'
+                name='password'
+                value={formData.password}
+                label='Password'
+                placeholder='Enter your password'
+                onChange={onChange}
+                error={error.password} />
             <button type='submit'>{clicked ? <Loader color='var(--white-100)' /> : 'Submit'}</button>
             <NavLink to={register ? '/login' : '/register'}>{register ? "Already" : "Don't"} have an account</NavLink>
         </form>

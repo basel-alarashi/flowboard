@@ -1,15 +1,12 @@
 [data-theme='dark'] {
-    --body-bg: var(--black-100);
     --body-fg: var(--white-100);
+    --body-bg: var(--black-100);
     --login-bg: var(--black-80);
-    --login-fg: var(--white-100);
     --input-placeholder: var(--white-40);
-    --input-focus: var(--white-100);
     --layout-bg: #313433;
     --layout-border: var(--white-10);
     --header-btn-hover: var(--white-20);
     --tooltip-bg: var(--white-80);
-    --tooltip-fg: var(--black-100);
     --logo-fg: var(--secondary-purple-b);
-    --link-active-color: var(--secondary-blue-b);
+    --link-hover: var(--white-5);
 }

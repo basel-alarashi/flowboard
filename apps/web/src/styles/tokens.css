@@ -8,7 +8,6 @@
     --icon-width: 32px;
     --header-icon-width: 24px;
     --header-btn-width: 32px;
-    --logo-height: 56px;
     /* FONT SIZES */
     --xx-large: 48px;
     --x-large: 32px;
@@ -28,4 +27,5 @@
     --padding-3: 16px;
     --padding-4: 24px;
     --padding-5: 32px;
+    --semi-padding: calc(var(--padding-1) / 2);
 }

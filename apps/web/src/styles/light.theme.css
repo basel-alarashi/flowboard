@@ -2,11 +2,11 @@
     --body-fg: var(--black-100);
     --body-bg: var(--white-100);
     --login-bg: var(--white-80);
-    --login-fg: var(--black-100);
     --input-placeholder: var(--black-40);
-    --input-focus: var(--black-100);
     --layout-bg: #F2F5F4;
     --layout-border: var(--black-10);
     --header-btn-hover: var(--black-20);
+    --tooltip-bg: var(--black-80);
     --logo-fg: var(--secondary-purple-a);
+    --link-hover: var(--black-5);
 }

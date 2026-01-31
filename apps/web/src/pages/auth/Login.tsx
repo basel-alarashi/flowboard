@@ -1,4 +1,4 @@
-import AuthForm from '../../components/auth/AuthForm';
+import AuthForm from '../../features/auth/components/AuthForm';
 import { login } from '../../features/auth/auth.api';
 import type { ApiResponse, AuthResponseDTO, LoginRequestDTO, User } from '@flowboard/shared';
 import { useAuth } from '../../features/auth/auth.context';

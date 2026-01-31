@@ -83,7 +83,7 @@ a {
     padding: var(--padding-5);
     border-radius: var(--radius-2);
     background-color: var(--login-bg);
-    color: var(--login-fg);
+    color: var(--body-fg);
 }
 
 .form-item {
@@ -107,8 +107,8 @@ a {
     border: 1px ridge var(--input-placeholder);
     outline: none;
     background-color: transparent;
-    color: var(--login-fg);
-    caret-color: var(--login-fg);
+    color: var(--body-fg);
+    caret-color: var(--body-fg);
     transition: border .3s ease-out;
 }
 
@@ -118,7 +118,7 @@ a {
 
 .form-item input:hover,
 .form-item input:focus {
-    border-color: var(--input-focus);
+    border-color: var(--body-fg);
 }
 
 .auth-container input[type='submit'],
@@ -129,7 +129,7 @@ a {
     margin-top: var(--padding-2);
     background: var(--gradient);
     border-radius: var(--radius-4);
-    color: var(--login-fg);
+    color: var(--body-fg);
     cursor: pointer;
     font-size: var(--medium);
     font-weight: 500;
@@ -194,6 +194,7 @@ a {
 
 .app-outlet {
     flex: 1;
+    padding: var(--padding-2);
 }
 
 .header-icon {

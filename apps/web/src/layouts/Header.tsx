@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { DarkThemeIcon, LightThemeIcon, LogoutIcon } from '../assets/Icons';
 import { useAuth } from '../features/auth/auth.context';
 import './header.css';
+import HeaderIconButton from './components/HeaderIconButton';
 
 const Header = () => {
     const [theme, setTheme] = useState<string>(document.documentElement.dataset.theme!);
@@ -19,18 +20,17 @@ const Header = () => {
         <header className='header'>
             <div className='header-item'></div>
             <div className='header-item'>
-                <button className='header-btn' data-title={
-                    theme === 'dark'
-                        ? 'light theme'
-                        : 'dark theme'
-                } onClick={toggleTheme}>
-                    {theme === 'dark'
-                        ? <LightThemeIcon className='header-icon' />
-                        : <DarkThemeIcon className='header-icon' />}
-                </button>
-                <button className='header-btn' data-title='logout' onClick={auth ? auth.logout : () => { }}>
-                    <LogoutIcon style={{ transform: 'rotate(90deg)', width: 24, height: 24 }} />
-                </button>
+                <HeaderIconButton
+                    title={theme === 'dark' ? 'light theme' : 'dark theme'}
+                    icon={
+                        theme === 'dark'
+                            ? <LightThemeIcon className='header-icon' />
+                            : <DarkThemeIcon className='header-icon' />
+                    } onClick={toggleTheme} />
+                <HeaderIconButton
+                    title='logout'
+                    onClick={auth ? auth.logout : () => { }}
+                    icon={<LogoutIcon style={{ transform: 'rotate(90deg)', width: 24, height: 24 }} />} />
             </div>
         </header>
     );

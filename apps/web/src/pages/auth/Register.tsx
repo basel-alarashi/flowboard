@@ -1,4 +1,4 @@
-import AuthForm from '../../components/auth/AuthForm';
+import AuthForm from '../../features/auth/components/AuthForm';
 import { register } from '../../features/auth/auth.api';
 import type { ApiResponse, AuthResponseDTO, RegisterRequestDTO, User } from '@flowboard/shared';
 import { useNavigate } from 'react-router';

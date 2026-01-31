@@ -33,7 +33,7 @@
     content: attr(data-title);
     position: absolute;
     font-size: var(--x-small);
-    padding: var(--padding-1);
+    padding: var(--semi-padding);
     width: fit-content;
     white-space: nowrap;
     text-transform: capitalize;
@@ -41,7 +41,7 @@
     left: 50%;
     transform: translateX(-50%) scale(0);
     background-color: var(--tooltip-bg);
-    color: var(--tooltip-fg);
+    color: var(--body-bg);
     border-radius: var(--radius-1);
     transition: all .2s ease-out;
     opacity: 0;

@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 import { ShowIcon } from '../assets/Icons';
 
-type SideNavLink = {
+export type SideNavLink = {
     to: string;
     label: string;
     icon?: ReactNode;
