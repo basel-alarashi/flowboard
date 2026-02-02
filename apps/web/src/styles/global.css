@@ -164,21 +164,6 @@ a {
     color: var(--secondary-red);
 }
 
-.loader {
-    border-radius: 50%;
-    animation: rotate 1s linear infinite;
-}
-
-
-@keyframes rotate {
-    from {
-        transform: rotate(0);
-    }
-    to {
-        transform: rotate(360deg);
-    }
-}
-
 /* APP STYLES */
 .app-wrapper {
     display: flex;

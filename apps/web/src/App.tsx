@@ -1,5 +1,5 @@
-import Router from "./router";
-import { AuthProvider } from './features/auth/AuthProvider';
+import Router from "./contexts/providers/RouterProvider";
+import { AuthProvider } from './contexts/providers/AuthProvider';
 
 function App() {
   return (

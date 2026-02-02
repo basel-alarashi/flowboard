@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { DarkThemeIcon, LightThemeIcon, LogoutIcon } from '../assets/Icons';
-import { useAuth } from '../features/auth/auth.context';
+import { useAuth } from '../contexts/auth.context';
 import './header.css';
 import HeaderIconButton from './components/HeaderIconButton';
 

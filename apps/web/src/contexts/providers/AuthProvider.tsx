@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import { AuthContext } from './auth.context';
-import { tokenStorage } from './auth.storage';
-import { getMe } from './auth.api';
+import { AuthContext } from '../auth.context';
+import { tokenStorage } from '../../features/auth/auth.storage';
+import { getMe } from '../../features/auth/auth.api';
 import type { User, ApiResponse } from '@flowboard/shared';
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
