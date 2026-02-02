@@ -1,10 +1,11 @@
-import type { LoginRequestDTO, RegisterRequestDTO } from '@flowboard/shared';
+import type { LoginRequestDTO, RegisterRequestDTO, ApiResponse } from '@flowboard/shared';
 import { useState } from 'react';
 import { NavLink } from 'react-router';
 import { validateEmail } from '../../../utils/emailValidator';
 import { validatePassword } from '../../../utils/passwordValidator';
 import Loader from '../../../components/ui/Loader';
 import AuthFormItem from './AuthFormItem';
+import { useAlert } from '../../../contexts/alert.context';
 
 type LoginSubmitHandler = (data: LoginRequestDTO) => void;
 type RegisterSubmitHandler = (data: RegisterRequestDTO) => void;
@@ -23,6 +24,7 @@ const AuthForm = ({
     const [formData, setFormData] = useState<RegisterRequestDTO>(initialState);
     const [error, setError] = useState(initialState);
     const [clicked, setClicked] = useState<boolean>(false);
+    const alert = useAlert();
 
     const onChange = (e: React.ChangeEvent<HTMLInputElement>) => setFormData(prev => ({
         ...prev,
@@ -59,7 +61,13 @@ const AuthForm = ({
         try {
             await onSubmit(formData);
         } catch (error) {
-            console.log(error);
+            const err = error as ApiResponse<unknown>;
+            console.log(err);
+
+            alert?.error(err.error
+                ? `[${err.error.code}]: ${err.error.message}`
+                : "Error at logging you in! Try again."
+            );
         } finally {
             setClicked(false);
         }

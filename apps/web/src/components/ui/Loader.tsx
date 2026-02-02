@@ -1,4 +1,5 @@
 import { LoaderIllustration } from "../../assets/Icons";
+import '../styles/loader.css';
 
 type LoaderProps = { size?: number, color?: string };
 
