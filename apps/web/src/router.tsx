@@ -5,8 +5,14 @@ import Login from './pages/auth/Login';
 import Register from './pages/auth/Register';
 import { ProtectedRoute } from './ProtectedRoute';
 import Home from './pages/auth/Home';
+import BoardPage from './pages/kanban/BoardPage';
+import Boards from './pages/kanban/Boards';
 
 export const routes = [
+  {
+    path: '*',
+    element: <div>404 Page Not Found</div>
+  },
   {
     path: '/',
     element: <AuthLayout><Outlet /></AuthLayout>,
@@ -26,19 +32,23 @@ export const routes = [
     ]
   },
   {
-    element: <ProtectedRoute><AppLayout><Outlet /></AppLayout></ProtectedRoute>,
+    element: <ProtectedRoute>
+      <AppLayout>
+        <Outlet />
+      </AppLayout>
+    </ProtectedRoute>,
     children: [
       {
         path: '/boards',
-        element: <div>Boards</div>
+        element: <Boards />
       },
       {
         path: '/dashboard',
         element: <div>Dashboard</div>
       },
       {
-        path: '/boards/new',
-        element: <div>New Board</div>
+        path: '/boards/:boardId',
+        element: <BoardPage />
       },
       {
         path: '/dashboard/new',

@@ -1,4 +1,4 @@
-import { api } from '../../services/auth.api';
+import { api } from '../../services/http';
 import type { LoginRequestDTO, RegisterRequestDTO } from '@flowboard/shared';
 
 export async function login(payload: LoginRequestDTO) {

@@ -11,12 +11,12 @@ const Login = () => {
     const onSubmit = async (req: LoginRequestDTO) => {
         const res = await login(req) as ApiResponse<AuthResponseDTO<User>>;
         if (res.success! && auth && auth.login) {
-            auth.login(res.data!.accessToken);
+            auth.login(res.data!);
             navigate('/boards');
         } else {
             alert('Login failed!');
         }
-    }
+    };
 
     return (
         <AuthForm onSubmit={onSubmit} />

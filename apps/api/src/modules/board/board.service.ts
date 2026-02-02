@@ -1,9 +1,30 @@
 import { sequelize } from "../../config/database";
 import { Board } from "../../models/board.model";
 import { Column } from "../../models/column.model";
+import { Task } from '../../models/task.model';
 
+export async function getBoards(ownerId: string) {
+    return Board.findAll({ where: { ownerId } });
+}
 
-export async function createBoard(name:string, ownerId: string) {
+export async function getBoard(id: string) {
+    return Board.findByPk(id, {
+        include: [{
+            model: Column,
+            as: 'columns',
+            include: [{
+                model: Task,
+                as: 'tasks'
+            }]
+        }],
+        order: [
+            ['columns', 'order', 'ASC'],
+            ['columns', 'tasks', 'createdAt', 'DESC']
+        ]
+    });
+}
+
+export async function createBoard(name: string, ownerId: string) {
     return sequelize.transaction(async (transaction) => {
         const board = await Board.create({ name, ownerId }, { transaction });
         const defaultColumns = [

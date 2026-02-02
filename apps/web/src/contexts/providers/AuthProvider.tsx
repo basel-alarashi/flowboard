@@ -2,10 +2,10 @@ import { useCallback, useEffect, useState } from 'react';
 import { AuthContext } from '../auth.context';
 import { tokenStorage } from '../../features/auth/auth.storage';
 import { getMe } from '../../features/auth/auth.api';
-import type { User, ApiResponse } from '@flowboard/shared';
+import type { User, ApiResponse, AuthResponseDTO } from '@flowboard/shared';
 import { useAlert } from '../alert.context';
 
-export function AuthProvider({ children }: { children: React.ReactNode }) {
+function AuthProvider({ children }: { children: React.ReactNode }) {
     const [user, setUser] = useState<User | null>(null);
     const [isLoading, setIsLoading] = useState(true);
     const alert = useAlert();
@@ -30,9 +30,9 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         }
     }, [alert]);
 
-    function login(token: string) {
-        tokenStorage.set(token);
-        hydrate();
+    function login(data: AuthResponseDTO<User>) {
+        tokenStorage.set(data.accessToken!);
+        setUser(data.user!);
     }
 
     function logout() {
@@ -59,3 +59,5 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         </AuthContext.Provider>
     );
 }
+
+export default AuthProvider;
