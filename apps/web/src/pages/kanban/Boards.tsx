@@ -11,8 +11,8 @@ const Boards = () => {
 
     return (
         isLoading
-            ? <div className="empty-state">
-                <Loader />
+            ? <div className="empty-content">
+                <Loader color="var(--body-fg)" size={40} />
                 Loading...
             </div>
             : <div>
