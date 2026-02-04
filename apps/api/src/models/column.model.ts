@@ -51,9 +51,11 @@ Column.init(
 
 // Associations
 Column.belongsTo(Board, {
+  as: 'board',
   foreignKey: 'boardId',
   onDelete: 'CASCADE',
 });
 Board.hasMany(Column, {
   foreignKey: 'boardId',
+  as: 'columns'
 });

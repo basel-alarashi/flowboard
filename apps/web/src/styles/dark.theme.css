@@ -3,10 +3,14 @@
     --body-bg: var(--black-100);
     --login-bg: var(--black-80);
     --input-placeholder: var(--white-40);
-    --layout-bg: #313433;
+    --layout-bg: #202729;
     --layout-border: var(--white-10);
     --header-btn-hover: var(--white-20);
     --tooltip-bg: var(--white-80);
     --logo-fg: var(--secondary-purple-b);
     --link-hover: var(--white-5);
+    --board-bg: var(--primary-gray-dark);
+    --task-card-bg: var(--primary-light);
+    --task-card-fg: var(--primary-brand);
+    --task-card-hover: var(--secondary-purple-a);
 }

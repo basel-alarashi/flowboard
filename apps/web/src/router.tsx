@@ -11,7 +11,8 @@ import Boards from './pages/kanban/Boards';
 export const routes = [
   {
     path: '*',
-    element: <div>404 Page Not Found</div>
+    element: <div>404 Page Not Found</div>,
+    errorElement: <div>Unexpected Error!</div>
   },
   {
     path: '/',

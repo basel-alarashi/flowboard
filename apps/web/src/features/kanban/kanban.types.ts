@@ -6,6 +6,7 @@ export interface Task {
     description?: string;
     status: TaskStatus;
     columnId: string;
+    order: number;
 };
 
 export interface Column {

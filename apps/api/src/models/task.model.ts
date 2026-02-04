@@ -58,8 +58,10 @@ Task.init(
 // Associations
 Task.belongsTo(Column, {
   foreignKey: 'columnId',
+  as: 'column',
   onDelete: 'CASCADE',
 });
 Column.hasMany(Task, {
   foreignKey: 'columnId',
+  as: 'tasks',
 });

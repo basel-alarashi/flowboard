@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { DarkThemeIcon, LightThemeIcon, LogoutIcon } from '../assets/Icons';
 import { useAuth } from '../contexts/auth.context';
-import './header.css';
+import './styles/header.css';
 import HeaderIconButton from './components/HeaderIconButton';
 
 const Header = () => {

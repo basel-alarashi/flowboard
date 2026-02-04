@@ -22,6 +22,8 @@
     --primary-purple: #E5ECF6;
     --primary-purple-50: #E5ECF688;
     --primary-brand: #000;
+    --primary-gray-dark: rgb(24, 27, 26);
+    --primary-gray-light: rgb(240, 243, 242);
     --layer-style: #FFF;
     --secondary-purple-a: #95A4FC;
     --secondary-purple-b: #C6C7F8;
@@ -175,6 +177,7 @@ a {
 
 .app-content {
     flex: 1;
+    width: var(--outlet-width);
     display: flex;
     flex-direction: column;
 }
@@ -182,6 +185,14 @@ a {
 .app-outlet {
     flex: 1;
     padding: var(--padding-2);
+}
+
+.app-outlet h2 {
+    height: var(--outlet-title-height);
+    font-size: var(--large);
+    font-weight: 700;
+    padding: var(--padding-1);
+    margin-bottom: var(--padding-1);
 }
 
 .header-icon {

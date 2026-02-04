@@ -9,4 +9,9 @@
     --tooltip-bg: var(--black-80);
     --logo-fg: var(--secondary-purple-a);
     --link-hover: var(--black-5);
+    --board-bg: var(--primary-gray-light);
+    --empty-color: var(--black-40);
+    --task-card-bg: var(--primary-brand);
+    --task-card-fg: var(--primary-light);
+    --task-card-hover: var(--secondary-purple-b);
 }

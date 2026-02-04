@@ -44,5 +44,5 @@ Board.init(
 );
 
 // Associations
-Board.belongsTo(User, { foreignKey: 'ownerId' });
-User.hasMany(Board, { foreignKey: 'ownerId' });
+Board.belongsTo(User, { foreignKey: 'ownerId', as: 'owner' });
+User.hasMany(Board, { foreignKey: 'ownerId', as: 'boards' });

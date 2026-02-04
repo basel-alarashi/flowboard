@@ -19,8 +19,8 @@ export async function getBoard(id: string) {
         }],
         order: [
             ['columns', 'order', 'ASC'],
-            ['columns', 'tasks', 'createdAt', 'DESC']
-        ]
+            ['columns', 'tasks', 'order', 'ASC'],
+        ],
     });
 }
 

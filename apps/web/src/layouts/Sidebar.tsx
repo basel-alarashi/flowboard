@@ -1,6 +1,6 @@
 import { Fragment, useState } from 'react';
 import { NavLinks, type SideNavLinks, type SideNavLink } from '../lib/NavLinks';
-import './sidebar.css';
+import './styles/sidebar.css';
 import { LogoIcon } from '../assets/Icons';
 import MainLink from './components/MainLink';
 
