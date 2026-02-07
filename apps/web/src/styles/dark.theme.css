@@ -10,7 +10,7 @@
     --logo-fg: var(--secondary-purple-b);
     --link-hover: var(--white-5);
     --board-bg: var(--primary-gray-dark);
-    --task-card-bg: var(--secondary-green-a);
+    --task-card-bg: var(--secondary-blue-a);
     --task-card-fg: var(--primary-brand);
     --task-card-hover: var(--secondary-blue);
 }

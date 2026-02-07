@@ -11,7 +11,7 @@
     --link-hover: var(--black-5);
     --board-bg: var(--primary-gray-light);
     --empty-color: var(--black-40);
-    --task-card-bg: var(--secondary-green-b);
+    --task-card-bg: var(--secondary-blue-b);
     --task-card-fg: var(--primary-brand);
     --task-card-hover: var(--secondary-blue);
 }
