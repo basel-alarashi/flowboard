@@ -9,17 +9,17 @@ const Column = ({ column }: { column: ColumnType }) => {
     //     id: column.id,
     //     data: { type: 'COLUMN', ...column },
     // });
-    // const tasks = (column.tasks || [])
-    //     .slice()
-    //     .sort((a, b) => a.order - b.order);
+    const tasks = (column.tasks || [])
+        .slice()
+        .sort((a, b) => a.order - b.order);
 
     return (
         // <div className="column" ref={setNodeRef} style={{ opacity: isOver ? 0.5 : 1 }}>
-        <SortableContext items={column.tasks.map(t => t.id)} strategy={verticalListSortingStrategy}>
+        <SortableContext items={tasks.map(t => t.id)} strategy={verticalListSortingStrategy}>
         <div className="column">
             <h3>{column.name}</h3>
-            {column.tasks.length
-                ? column.tasks.map(task => (
+            {tasks.length
+                ? tasks.map(task => (
                     <TaskCard key={task.id} task={task} />
                 )) : (
                     <div className="empty-content medium">

@@ -32,3 +32,11 @@ export type DragPayload = {
     id: string;
     fromIndex: number;
 };
+
+export type MoveTaskPayload = {
+  boardId: string;
+  taskId: string;
+  columnId: string;
+  order: number;
+};
+
