@@ -21,3 +21,14 @@ export interface Board {
     name: string;
     columns: Column[];
 };
+
+export type DragPayload = {
+    type: 'TASK';
+    id: string;
+    fromColumnId: string;
+    fromIndex: number;
+} | {
+    type: 'COLUMN';
+    id: string;
+    fromIndex: number;
+};

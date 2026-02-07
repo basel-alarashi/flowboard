@@ -1,7 +1,11 @@
+:root {
+    --board-height: calc(100% - var(--outlet-title-height) - var(--padding-1));
+}
+
 .board {
     max-width: calc(100% - var(--padding-1));
     margin: 0 auto;
-    max-height: var(--board-width);
+    max-height: var(--board-height);
     display: grid;
     background-color: var(--link-hover);
     border: 2px ridge var(--layout-border);
@@ -9,7 +13,7 @@
 }
 
 .board.empty {
-    height: var(--board-width);
+    height: var(--board-height);
     border: none;
     background-color: transparent;
 }
@@ -76,6 +80,7 @@
     justify-content: center;
     gap: var(--padding-1);
     color: var(--input-placeholder);
+    user-select: none;
 
     & svg {
         width: 56px;

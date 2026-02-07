@@ -25,11 +25,11 @@
     --wide-form-width: 420px;
     --form-width: 360px;
     --sidebar-width: 248px;
+    --header-height: 68px;
     --outlet-width: calc(100% - var(--sidebar-width));
     --icon-width: 32px;
     --header-icon-width: 24px;
     --header-btn-width: 32px;
     --outlet-title-height: 44px;
-    --board-width: calc(100% - var(--outlet-title-height) - var(--padding-1));
     --column-width: 200px;
 }

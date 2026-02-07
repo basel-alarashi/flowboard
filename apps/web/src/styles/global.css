@@ -48,7 +48,7 @@ body {
     min-height: var(--body-height);
     max-width: var(--body-width);
     font-family: 'Inter', sans-serif;
-    overflow: hidden;
+    /* overflow: hidden; */
     background-color: var(--body-bg);
     color: var(--body-fg);
 }
@@ -183,6 +183,7 @@ a {
 }
 
 .app-outlet {
+    max-height: calc(100% - var(--header-height));
     flex: 1;
     padding: var(--padding-2);
 }
