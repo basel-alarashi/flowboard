@@ -1,0 +1,65 @@
+1. Cleaning up DnD context.
+
+2. Disable drag while mutation pending (optional polish)
+
+3. Occasional order normalization
+
+    - If orders become 1.00001, 1.00002, etc
+    - Easy background task later
+
+4. Columns reordering will reuse the same pattern
+
+    - Snapshot
+    - Optimistic reorder
+    - Persist
+    - Rollback
+
+######################################################################
+
+When you start a new chat, do this in your first message:
+
+“I’m continuing a Kanban board project (React 19 + dnd-kit + optimistic updates).
+Please act as a senior frontend architect and continue from where we left off.”
+
+Then paste only:
+
+Your current dragEndHandler
+
+One sentence summary:
+
+“Gaps fixed, bottom drop fixed, empty column mostly fixed.”
+
+That’s enough for me to re-sync instantly.
+
+#####################################################################
+
+🚀 How to turn this into a killer portfolio piece
+
+If you continue this project, you’ll have:
+
+✅ Auth + refresh tokens
+✅ URL-based boards
+✅ Optimistic UI
+✅ dnd-kit with persistence
+✅ Order algorithms
+✅ Empty states
+✅ Error recovery
+✅ Clean architecture
+
+That’s mid-to-senior level frontend.
+
+Next logical milestones:
+
+Column reordering
+
+Task creation inline
+
+Keyboard drag support
+
+Mobile touch UX
+
+Board permissions
+
+Activity log
+
+This is not a toy project — it’s hire-able work.
