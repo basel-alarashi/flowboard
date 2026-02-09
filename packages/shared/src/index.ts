@@ -4,7 +4,7 @@ export type {
   AuthResponseDTO,
 } from './auth/auth.dto';
 
-export { User } from './auth/auth.types';
+export type { User } from './auth/auth.types';
 
 export type { ApiResponse } from './common/api-response';
 

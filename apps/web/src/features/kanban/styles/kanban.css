@@ -41,6 +41,7 @@
 
 .column {
     min-width: var(--column-width);
+    height: 100%;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -95,6 +96,7 @@
 
 .empty-content.medium {
     gap: var(--semi-padding);
+
     & span {
         font-size: var(--small);
     }
@@ -115,7 +117,18 @@
     box-shadow: 0 0 10px 1px rgba(0, 0, 0, 0.1);
     background-color: var(--task-card-bg);
     color: var(--task-card-fg);
-    cursor: pointer;
+    cursor: grab;
+}
+
+.task-card.dragging,
+.task-card.overlay {
+    box-shadow: 0 0 10px 2px rgba(0, 0, 0, 0.2);
+    opacity: .8;
+    cursor: grabbing;
+}
+
+.task-card.overlay {
+    outline: 10px solid var(--layout-border);
 }
 
 .task-card h4 {

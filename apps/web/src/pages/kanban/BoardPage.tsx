@@ -2,9 +2,16 @@ import { useEffect, useState, useRef } from 'react';
 import { useParams } from 'react-router';
 import { useBoard } from '../../features/kanban/kanban.queries';
 import BoardView from '../../features/kanban/components/BoardView';
+import TaskCard from '../../features/kanban/components/TaskCard';
 import type { Board, Task, MoveTaskPayload } from '../../features/kanban/kanban.types';
 import type { ApiResponse } from '@flowboard/shared';
-import { DndContext, type DragEndEvent } from '@dnd-kit/core';
+import {
+    DndContext,
+    DragOverlay,
+    closestCenter,
+    type DragEndEvent,
+    type DragStartEvent
+} from '@dnd-kit/core';
 import Loader from '../../components/ui/Loader';
 import { ErrorIcon } from '../../assets/Icons';
 import { computeOrder } from '../../utils/computeOrder';
@@ -24,6 +31,7 @@ function BoardPage() {
         error: Error | null,
         isLoading: boolean
     };
+    const [activeTask, setActiveTask] = useState<Task | null>(null);
     const [board, setBoard] = useState<Board>(initialData.data!);
     const boardSnapshotRef = useRef<Board | null>(null);
 
@@ -44,6 +52,8 @@ function BoardPage() {
 
     const moveTask = useMoveTask(onError, onSuccess);
 
+    const clearActiveTask = () => setActiveTask(null);
+
     useEffect(() => {
         async function changeBoard() {
             if (data?.data) {
@@ -54,21 +64,42 @@ function BoardPage() {
         changeBoard();
     }, [data]);
 
-    const dragEndHandler = (e: DragEndEvent) => {
-        const { active, over } = e;
 
+    const dragStartHandler = (e: DragStartEvent) => {
+        boardSnapshotRef.current = null;
+        const data = e.active.data.current;
+
+        if (data?.type === 'TASK') {
+            setActiveTask(data as Task);
+        }
+    };
+
+    const dragEndHandler = ({ active, over }: DragEndEvent) => {
         if (!over || active.id === over.id) return;
 
-        const srcColId = active.data.current?.columnId as string;
-        const dstColId = over.data.current?.columnId as string;
-        const targetIndex = over.data.current?.sortable?.index;
+        const activeTask = active.data.current;
+        const overTask = over.data.current;
 
-        if (!srcColId || !dstColId || targetIndex == null) return;
+        const srcColId = activeTask?.columnId as string;
+        const dstColId = overTask?.columnId;
+
+        const overIndex = overTask?.sortable.index;
+
+        const isBelow =
+            active.rect.current.translated &&
+            active.rect.current.translated.top >
+            over.rect.top + over.rect.height / 2;
+
+        const targetIndex = isBelow ? overIndex + 1 : overIndex;
+
+        if (!srcColId || !dstColId) return;
 
         let payload: MoveTaskPayload | null = null;
 
         setBoard(prev => {
             if (!prev) return prev;
+
+            undoStack.current.push(structuredClone(prev));
 
             if (!boardSnapshotRef.current) {
                 boardSnapshotRef.current = prev;
@@ -89,6 +120,8 @@ function BoardPage() {
 
                 return { ...col, tasks };
             });
+
+            if (!moveTask) return prev;
 
             const columnsWithTaskInserted = columnsWithoutTask.map(col => {
                 if (col.id !== dstColId) return col;
@@ -135,8 +168,20 @@ function BoardPage() {
                     <ErrorIcon />
                     {error.message}
                 </div>
-                : <DndContext onDragEnd={dragEndHandler}>
-                    <BoardView board={board} />
+                : <DndContext
+                    onDragStart={dragStartHandler}
+                    onDragCancel={clearActiveTask}
+                    onDragEnd={(e) => {
+                        dragEndHandler(e);
+                        clearActiveTask();
+                    }} collisionDetection={closestCenter}>
+                    <BoardView board={board} undo={undo} />
+
+                    <DragOverlay>
+                        {activeTask
+                            ? <TaskCard task={activeTask} isOverlay />
+                            : null}
+                    </DragOverlay>
                 </DndContext>
     );
 }
