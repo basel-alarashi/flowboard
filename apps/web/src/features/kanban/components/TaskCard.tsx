@@ -40,7 +40,7 @@ const TaskCard = ({ task, isOverlay = false, isPlaceholder = false }: { task: Ta
                     <ColumnEmptyIcon style={{ width: 32, height: 32 }} />
                     <span>Drop Here</span>
                 </div>
-                : <div className={`task-card ${isDragging ? ' dragging' : ''}`}
+                : <div className={`task-card${isDragging ? ' dragging' : ''}`}
                     style={style}
                     ref={setNodeRef}
                     {...attributes}

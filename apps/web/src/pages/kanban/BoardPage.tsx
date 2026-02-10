@@ -3,7 +3,7 @@ import { useParams } from 'react-router';
 import { useBoard } from '../../features/kanban/kanban.queries';
 import BoardView from '../../features/kanban/components/BoardView';
 import TaskCard from '../../features/kanban/components/TaskCard';
-import type { Board, Task, MoveTaskPayload } from '../../features/kanban/kanban.types';
+import type { Board, Task, MoveTaskPayload, Column } from '../../features/kanban/kanban.types';
 import type { ApiResponse } from '@flowboard/shared';
 import {
     DndContext,
@@ -34,6 +34,7 @@ function BoardPage() {
     const [activeTask, setActiveTask] = useState<Task | null>(null);
     const [board, setBoard] = useState<Board>(initialData.data!);
     const boardSnapshotRef = useRef<Board | null>(null);
+    const undoStack = useRef<Board[]>([]);
 
     const onError = () => {
         console.log('[ERROR]:');
@@ -64,6 +65,22 @@ function BoardPage() {
         changeBoard();
     }, [data]);
 
+    const undo = () => {
+        const prev = undoStack.current.pop();
+        if (!prev) return;
+        setBoard(prev);
+    };
+
+    useEffect(() => {
+        const handler = (e: KeyboardEvent) => {
+            if ((e.ctrlKey || e.metaKey) && e.key === 'z') {
+                e.preventDefault();
+                undo();
+            }
+        };
+        window.addEventListener('keydown', handler);
+        return () => window.removeEventListener('keydown', handler);
+    }, []);
 
     const dragStartHandler = (e: DragStartEvent) => {
         boardSnapshotRef.current = null;
@@ -76,6 +93,30 @@ function BoardPage() {
 
     const dragEndHandler = ({ active, over }: DragEndEvent) => {
         if (!over || active.id === over.id) return;
+
+        if (active.data.current?.type === 'COLUMN') {
+            const activeCol = active.data.current as Column;
+            const overCol = over.data.current as Column;
+
+            if (activeCol.id === overCol.id) return;
+
+            undoStack.current.push(structuredClone(board));
+
+            setBoard(prev => {
+                const cols = [...prev.columns];
+                const from = cols.findIndex(c => c.id === activeCol.id);
+                const to = cols.findIndex(c => c.id === overCol.id);
+
+                const [moved] = cols.splice(from, 1);
+                cols.splice(to, 0, moved);
+
+                cols.forEach((c, i) => (c.order = i * 1000));
+
+                return { ...prev, columns: cols };
+            });
+
+            return;
+        }
 
         const activeTask = active.data.current;
         const overTask = over.data.current;
