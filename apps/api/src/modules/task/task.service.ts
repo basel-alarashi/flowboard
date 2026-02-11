@@ -1,29 +1,33 @@
+import { sequelize } from "../../config/database";
 import { Board } from '../../models/board.model';
 import { Column } from '../../models/column.model';
 import { Task } from '../../models/task.model';
 
-export async function checkTaskOwnership(taskId: string, userId: string) {
-    const task = await Task.findByPk(taskId);
-    if (!task) return false;
+export async function moveTask(
+    taskId: string,
+    columnId: string,
+    order: number,
+    userId: string
+) {
+    return await sequelize.transaction(async (transaction) => {
+        const task = await Task.findByPk(taskId, { transaction });
+        if (!task) throw new Error('TASK_NOT_FOUND');
 
-    const column = await Column.findByPk(task.columnId);
-    if (!column) return false;
+        const column = await Column.findByPk(columnId, { transaction });
+        if (!column) throw new Error('COLUMN_NOT_FOUND');
 
-    const board = await Board.findByPk(column.boardId);
-    if (!board) return false;
+        const board = await Board.findByPk(column.boardId, { transaction });
+        if (!board) throw new Error('BOARD_NOT_FOUND');
 
-    return board.ownerId === userId;
-}
+        if (board.ownerId !== userId) {
+            throw new Error('FORBIDDEN');
+        }
 
-export async function moveTask(taskId: string, columnId: string, order: number) {
-    const task = await Task.findByPk(taskId);
+        task.columnId = columnId;
+        task.order = order;
 
-    if (!task) return null;
+        await task.save({ transaction });
 
-    task.columnId = columnId;
-    task.order = order;
-
-    await task.save();
-
-    return task;
+        return task;
+    });
 }
