@@ -41,3 +41,19 @@ export async function createBoard(name: string, ownerId: string) {
         return board;
     });
 }
+
+export async function reorderColumns(boardId: string, columns: Column[], userId: string) {
+    return await sequelize.transaction(async transaction => {
+        const board = await Board.findByPk(boardId, { transaction });
+
+        if (!board || board.ownerId !== userId)
+            throw new Error('FORBIDDEN');
+
+        for (const col of columns) {
+            await Column.update(
+                { order: col.order },
+                { where: { id: col.id, boardId }, transaction }
+            );
+        }
+    });
+}

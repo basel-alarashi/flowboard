@@ -1,6 +1,6 @@
 import { ApiResponse } from "@flowboard/shared";
 import { AuthenticatedRequest } from "../../middlewares/auth.middleware";
-import { getBoards, getBoard, createBoard } from "./board.service";
+import { getBoards, getBoard, createBoard, reorderColumns } from "./board.service";
 import { Response } from 'express';
 import type { Board } from "./board.types";
 
@@ -24,4 +24,31 @@ export async function create(
     const ownerId = req.user!.userId;
     const data = await createBoard(name, ownerId);
     res.json({ success: true, data });
+}
+
+export async function reorder(
+    req: AuthenticatedRequest,
+    res: Response<ApiResponse<null>>
+) {
+    try {
+        const userId = req.user!.userId;
+        const { boardId, columns } = req.body;
+
+        if (!boardId || !columns?.length) return res.status(400).json({
+            success: false,
+            error: { code: 'INVALID_INPUT', message: 'boardId and columns are required' }
+        });
+
+        await reorderColumns(boardId, columns, userId);
+        res.json({ success: true, data: null });
+    } catch (error) {
+        const err = error as Error;
+        switch (err.message) {
+            case 'FORBIDDEN':
+                return res.status(403).json({
+                    success: false,
+                    error: { code: 'FORBIDDEN', message: 'Forbidden' }
+                });
+        }
+    }
 }
