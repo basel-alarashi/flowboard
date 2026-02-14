@@ -7,13 +7,6 @@
     - If orders become 1.00001, 1.00002, etc
     - Easy background task later
 
-4. Columns reordering will reuse the same pattern
-
-    - Snapshot
-    - Optimistic reorder
-    - Persist
-    - Rollback
-
 ######################################################################
 
 When you start a new chat, do this in your first message:

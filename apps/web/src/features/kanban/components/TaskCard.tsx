@@ -4,7 +4,7 @@ import { CSS } from '@dnd-kit/utilities';
 import { ColumnEmptyIcon } from "../../../assets/Icons";
 
 const dndOptions = (task: Task) => ({
-    id: task.id,
+    id: `task-${task.id}`,
     data: { type: 'TASK', ...task },
 });
 

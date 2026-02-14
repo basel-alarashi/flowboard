@@ -1,9 +1,9 @@
-import { useEffect, useState, useRef } from 'react';
+import { useEffect, useState, useRef, useCallback } from 'react';
 import { useParams } from 'react-router';
 import { useBoard } from '../../features/kanban/kanban.queries';
 import BoardView from '../../features/kanban/components/BoardView';
 import TaskCard from '../../features/kanban/components/TaskCard';
-import type { Board, Task, MoveTaskPayload, Column } from '../../features/kanban/kanban.types';
+import type { Board, Task, MoveTaskPayload } from '../../features/kanban/kanban.types';
 import type { ApiResponse } from '@flowboard/shared';
 import {
     DndContext,
@@ -12,10 +12,11 @@ import {
     type DragEndEvent,
     type DragStartEvent
 } from '@dnd-kit/core';
+import { arrayMove } from '@dnd-kit/sortable';
 import Loader from '../../components/ui/Loader';
 import { ErrorIcon } from '../../assets/Icons';
 import { computeOrder } from '../../utils/computeOrder';
-import { useMoveTask } from '../../features/kanban/kanban.queries';
+import { useMoveTask, useReorderColumns } from '../../features/kanban/kanban.queries';
 import { useAlert } from '../../contexts/alert.context';
 
 const initialData: ApiResponse<Board> = {
@@ -35,23 +36,31 @@ function BoardPage() {
     const [board, setBoard] = useState<Board>(initialData.data!);
     const boardSnapshotRef = useRef<Board | null>(null);
     const undoStack = useRef<Board[]>([]);
+    const redoStack = useRef<Board[]>([]);
+    const isUndoRedoRef = useRef(false);
 
-    const onError = () => {
+    const onError = (item: string = 'task') => {
         console.log('[ERROR]:');
         if (boardSnapshotRef.current) {
             setBoard(boardSnapshotRef.current);
             boardSnapshotRef.current = null;
         }
-        alert?.error("Error at moving task! Try again.");
+        alert?.error(`Error at moving ${item}! Try again.`);
     };
 
-    const onSuccess = () => {
+    const onSuccess = (item: string = 'Task') => {
         console.log('[SUCCESS]');
         boardSnapshotRef.current = null;
-        alert?.success("Task moved successfully!");
+        alert?.success(`${item} moved successfully!`);
     };
 
-    const moveTask = useMoveTask(onError, onSuccess);
+    const moveTask = useMoveTask(() => onError('task'), () => onSuccess('Task'));
+    const reorderColumns = useReorderColumns(() => onError('column'), () => onSuccess('Column'));
+
+    const pushUndo = (state: Board) => {
+        undoStack.current.push(structuredClone(state));
+        redoStack.current = []; // clear redo on new action
+    };
 
     const clearActiveTask = () => setActiveTask(null);
 
@@ -65,26 +74,53 @@ function BoardPage() {
         changeBoard();
     }, [data]);
 
-    const undo = () => {
+    useEffect(() => {
+        isUndoRedoRef.current = false;
+    }, [board]);
+
+    const undo = useCallback(() => {
         const prev = undoStack.current.pop();
         if (!prev) return;
+
+        redoStack.current.push(structuredClone(board));
+        isUndoRedoRef.current = true;
         setBoard(prev);
-    };
+    }, [board]);
+
+    const redo = useCallback(() => {
+        const next = redoStack.current.pop();
+        if (!next) return;
+
+        undoStack.current.push(structuredClone(board));
+        isUndoRedoRef.current = true;
+        setBoard(next);
+    }, [board]);
+
 
     useEffect(() => {
         const handler = (e: KeyboardEvent) => {
-            if ((e.ctrlKey || e.metaKey) && e.key === 'z') {
+            if ((e.metaKey || e.ctrlKey) && e.key === 'z') {
                 e.preventDefault();
                 undo();
             }
+
+            if ((e.metaKey || e.ctrlKey) && (e.key === 'y')) {
+                e.preventDefault();
+                redo();
+            }
         };
+
         window.addEventListener('keydown', handler);
         return () => window.removeEventListener('keydown', handler);
-    }, []);
+    }, [undo, redo]);
 
     const dragStartHandler = (e: DragStartEvent) => {
         boardSnapshotRef.current = null;
         const data = e.active.data.current;
+
+        if (data?.type === 'COLUMN') {
+            pushUndo(board);
+        }
 
         if (data?.type === 'TASK') {
             setActiveTask(data as Task);
@@ -94,25 +130,37 @@ function BoardPage() {
     const dragEndHandler = ({ active, over }: DragEndEvent) => {
         if (!over || active.id === over.id) return;
 
-        if (active.data.current?.type === 'COLUMN') {
-            const activeCol = active.data.current as Column;
-            const overCol = over.data.current as Column;
+        const activeId = active.id.toString().split('-')[1];
+        const overId = over.id.toString().split('-')[1];
 
-            if (activeCol.id === overCol.id) return;
+        if (
+            active.data.current?.type === 'COLUMN' &&
+            over.data.current?.type === 'COLUMN'
+        ) {
 
-            undoStack.current.push(structuredClone(board));
+            if (activeId === overId) return;
 
             setBoard(prev => {
-                const cols = [...prev.columns];
-                const from = cols.findIndex(c => c.id === activeCol.id);
-                const to = cols.findIndex(c => c.id === overCol.id);
+                const columns = [...prev.columns];
+                const from = columns.findIndex(c => c.id === activeId);
+                const to = columns.findIndex(c => c.id === overId);
 
-                const [moved] = cols.splice(from, 1);
-                cols.splice(to, 0, moved);
+                const reordered = arrayMove(columns, from, to).map((c, i) => ({
+                    ...c,
+                    order: i,
+                }));
 
-                cols.forEach((c, i) => (c.order = i * 1000));
+                if (!isUndoRedoRef.current) {
+                    reorderColumns.mutate({
+                        boardId: boardId!,
+                        columns: reordered.map(c => ({
+                            id: c.id,
+                            order: c.order,
+                        })),
+                    });
+                }
 
-                return { ...prev, columns: cols };
+                return { ...prev, columns: reordered };
             });
 
             return;
@@ -121,7 +169,7 @@ function BoardPage() {
         const activeTask = active.data.current;
         const overTask = over.data.current;
 
-        const srcColId = activeTask?.columnId as string;
+        const srcColId = activeTask?.columnId;
         const dstColId = overTask?.columnId;
 
         const overIndex = overTask?.sortable.index;
@@ -152,7 +200,7 @@ function BoardPage() {
                 if (col.id !== srcColId) return col;
 
                 const tasks = col.tasks.filter(task => {
-                    if (task.id === active.id) {
+                    if (task.id === activeId) {
                         movedTask = task;
                         return false;
                     }
@@ -181,7 +229,7 @@ function BoardPage() {
 
                 payload = {
                     boardId: boardId!,
-                    taskId: active.id.toString(),
+                    taskId: activeId,
                     columnId: dstColId,
                     order: newOrder,
                 };
@@ -196,7 +244,6 @@ function BoardPage() {
             moveTask.mutate(payload);
         }
     };
-
 
     return (
         isLoading
@@ -216,7 +263,10 @@ function BoardPage() {
                         dragEndHandler(e);
                         clearActiveTask();
                     }} collisionDetection={closestCenter}>
-                    <BoardView board={board} undo={undo} />
+                    <BoardView
+                        board={board}
+                        undo={undo}
+                        redo={redo} />
 
                     <DragOverlay>
                         {activeTask

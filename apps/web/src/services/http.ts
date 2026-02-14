@@ -37,6 +37,12 @@ export const api = {
       body: JSON.stringify(body),
     });
   },
+  put<T>(url: string, body?: unknown) {
+    return request<T>(url, {
+      method: 'PUT',
+      body: JSON.stringify(body),
+    });
+  },
   patch<T>(url: string, body?: unknown) {
     return request<T>(url, {
       method: 'PATCH',

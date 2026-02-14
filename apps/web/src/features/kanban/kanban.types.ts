@@ -23,17 +23,6 @@ export interface Board {
     columns: Column[];
 };
 
-// export type DragPayload = {
-//     type: 'TASK';
-//     id: string;
-//     fromColumnId: string;
-//     fromIndex: number;
-// } | {
-//     type: 'COLUMN';
-//     id: string;
-//     fromIndex: number;
-// };
-
 export type MoveTaskPayload = {
     boardId: string;
     taskId: string;
@@ -51,3 +40,11 @@ export type UndoAction =
         before: Board;
         after: Board
     };
+
+export type ReorderColumnsPayload = {
+    boardId: string;
+    columns: {
+        id: string;
+        order: number;
+    }[];
+};

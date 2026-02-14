@@ -1,6 +1,6 @@
 import { useQuery, useQueryClient, useMutation, type QueryFilters } from '@tanstack/react-query';
-import { fetchBoards, fetchBoard, moveTask } from './kanban.api';
-import type { MoveTaskPayload, Board, Task } from './kanban.types';
+import { fetchBoards, fetchBoard, moveTask, reorderColumns } from './kanban.api';
+import type { MoveTaskPayload, ReorderColumnsPayload, Board, Task } from './kanban.types';
 
 export function useBoards() {
   return useQuery({
@@ -68,3 +68,14 @@ export function useMoveTask(errorHandler?: () => void, successHandler?: () => vo
   });
 }
 
+export const useReorderColumns = (
+  onError?: () => void,
+  onSuccess?: () => void
+) => {
+  return useMutation({
+    mutationFn: (payload: ReorderColumnsPayload) =>
+      reorderColumns(payload),
+    onError,
+    onSuccess,
+  });
+};
