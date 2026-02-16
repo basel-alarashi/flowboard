@@ -3,18 +3,19 @@ import type { RegisterRequestDTO } from '@flowboard/shared';
 import { User } from '../../models/user.model';
 import { hashPassword, comparePasswords } from '../../utils/password';
 import { signAccessToken, signRefreshToken } from '../../utils/jwt';
+import { UnauthorizedError, ConflictError } from '../../types/errors';
 
 export async function loginUser(email: string, password: string) {
   const user = await User.findOne({ where: { email } });
 
   if (!user) {
-    throw new Error('INVALID_CREDENTIALS');
+    throw new UnauthorizedError('Invalid email or password');
   }
 
   const isValid = await comparePasswords(password, user.passwordHash);
 
   if (!isValid) {
-    throw new Error('INVALID_CREDENTIALS');
+    throw new UnauthorizedError('Invalid email or password');
   }
 
   user.passwordHash = '';
@@ -31,7 +32,7 @@ export async function registerUser(input: RegisterRequestDTO) {
   const existingUser = await User.findOne({ where: { email } });
 
   if (existingUser) {
-    throw new Error('EMAIL_ALREADY_EXISTS');
+    throw new ConflictError('Email is already in use', 'EMAIL_ALREADY_EXISTS');
   }
 
   const passwordHash = await hashPassword(password);

@@ -1,6 +1,7 @@
 import { Request, Response, NextFunction } from 'express';
 import type { UserRole } from '@flowboard/shared';
 import jwt from 'jsonwebtoken';
+import { UnauthorizedError } from '../types/errors';
 
 const ACCESS_SECRET = process.env.JWT_ACCESS_SECRET!;
 
@@ -19,13 +20,7 @@ export function requireAuth(
   const authHeader = req.headers.authorization;
 
   if (!authHeader) {
-    return res.status(401).json({
-      success: false,
-      error: {
-        code: 'UNAUTHORIZED',
-        message: 'Missing authorization header',
-      },
-    });
+    throw new UnauthorizedError('Missing authorization header');
   }
 
   const token = authHeader.split(' ')[1];
@@ -39,12 +34,6 @@ export function requireAuth(
     req.user = payload;
     next();
   } catch {
-    return res.status(401).json({
-      success: false,
-      error: {
-        code: 'INVALID_TOKEN',
-        message: 'Token is invalid or expired',
-      },
-    });
+    throw new UnauthorizedError('Token is invalid or expired');
   }
 }

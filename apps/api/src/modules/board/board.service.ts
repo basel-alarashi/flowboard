@@ -2,6 +2,7 @@ import { sequelize } from "../../config/database";
 import { Board } from "../../models/board.model";
 import { Column } from "../../models/column.model";
 import { Task } from '../../models/task.model';
+import { ForbiddenError, NotFoundError } from "../../types/errors";
 
 export async function getBoards(ownerId: string) {
     return Board.findAll({ where: { ownerId } });
@@ -46,8 +47,13 @@ export async function reorderColumns(boardId: string, columns: Column[], userId:
     return await sequelize.transaction(async transaction => {
         const board = await Board.findByPk(boardId, { transaction });
 
-        if (!board || board.ownerId !== userId)
-            throw new Error('FORBIDDEN');
+        if (!board) {
+            throw new NotFoundError('Board');
+        }
+
+        if (board.ownerId !== userId) {
+            throw new ForbiddenError('You do not have permission to reorder this board');
+        }
 
         for (const col of columns) {
             await Column.update(
