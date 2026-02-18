@@ -2,55 +2,75 @@ import { ApiResponse } from "@flowboard/shared";
 import { Task } from '../../models/task.model';
 import { Response } from 'express';
 import { AuthenticatedRequest } from '../../middlewares/auth.middleware';
-import { moveTask } from './task.service';
+import { createTask, getTask, moveTask, updateTask, deleteTask } from './task.service';
+import { asyncHandler } from "../../utils/async-handler";
+import { ValidationError } from "../../types/errors";
 
-export async function move(req: AuthenticatedRequest, res: Response<ApiResponse<Task | null>>) {
-    try {
-        const { id } = req.params;
-        const taskId = Array.isArray(id) ? id[0] : id;
-        const userId = req.user!.userId;
-        const { columnId, order } = req.body;
+export const get = asyncHandler(async (req: AuthenticatedRequest, res: Response<ApiResponse<Task | null>>) => {
+    const { id } = req.params;
+    const data = await getTask(Array.isArray(id) ? id[0] : id);
+    res.json({ success: true, data });
+});
 
-        if (!columnId || typeof order !== 'number') {
-            return res.status(400).json({
-                success: false,
-                error: {
-                    code: 'INVALID_INPUT',
-                    message: 'columnId and order are required',
-                },
-            });
-        }
+export const create = asyncHandler(async (req: AuthenticatedRequest, res: Response<ApiResponse<Task | null>>) => {
+    const { columnId, title, order, description, priority, dueDate, estimatedHours } = req.body;
 
-        const data = await moveTask(taskId, columnId, order, userId);
-        res.json({ success: true, data });
-    } catch (error) {
-        const err = error as Error;
-        switch (err.message) {
-            case 'TASK_NOT_FOUND':
-                return res.status(404).json({
-                    success: false,
-                    error: { code: 'TASK_NOT_FOUND', message: 'Task not found' }
-                });
-            case 'COLUMN_NOT_FOUND':
-                return res.status(404).json({
-                    success: false,
-                    error: { code: 'COLUMN_NOT_FOUND', message: 'Column not found' }
-                });
-            case 'BOARD_NOT_FOUND':
-                return res.status(404).json({
-                    success: false,
-                    error: { code: 'BOARD_NOT_FOUND', message: 'Board not found' }
-                });
-            case 'FORBIDDEN':
-                return res.status(403).json({
-                    success: false,
-                    error: { code: 'FORBIDDEN', message: 'Forbidden' }
-                });
-            default:
-                return res.status(500).json({
-                    success: false,
-                    error: { code: 'INTERNAL_ERROR', message: 'Something went wrong' }
-                });
-        }
+    if (!columnId || !title || typeof order !== 'number' || !priority) {
+        throw new ValidationError('columnId, title, order and priority are required');
     }
-}
+
+    const data = await createTask({
+        columnId,
+        title,
+        order,
+        description,
+        priority,
+        dueDate,
+        estimatedHours
+    }, req.user!.userId);
+    res.json({ success: true, data });
+});
+
+export const update = asyncHandler(async (req: AuthenticatedRequest, res: Response<ApiResponse<Task | null>>) => {
+    const { id } = req.params;
+    const taskId = Array.isArray(id) ? id[0] : id;
+    const userId = req.user!.userId;
+    const { title, description, priority, dueDate, estimatedHours, tags } = req.body;
+
+    const data = await updateTask(taskId, {
+        title,
+        description,
+        priority,
+        dueDate,
+        estimatedHours,
+        tags
+    }, userId);
+    res.json({ success: true, data });
+});
+
+export const move = asyncHandler(async (
+    req: AuthenticatedRequest,
+    res: Response<ApiResponse<Task | null>>
+) => {
+    const { id } = req.params;
+    const taskId = Array.isArray(id) ? id[0] : id;
+    const userId = req.user!.userId;
+    const { columnId, order } = req.body;
+
+    if (!columnId || typeof order !== 'number') {
+        throw new ValidationError('columnId and order are required');
+    }
+
+    const data = await moveTask(taskId, columnId, order, userId);
+    res.json({ success: true, data });
+});
+
+export const remove = asyncHandler(async (req: AuthenticatedRequest, res: Response<ApiResponse<null>>) => {
+    const { id } = req.params;
+    const taskId = Array.isArray(id) ? id[0] : id;
+    const userId = req.user!.userId;
+
+    await deleteTask(taskId, userId);
+
+    return res.status(204).json({ success: true, data: null });
+});
