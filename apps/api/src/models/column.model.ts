@@ -1,7 +1,6 @@
 import { DataTypes, Optional } from 'sequelize';
 import { Model } from 'sequelize';
 import { sequelize } from '../config/database';
-import { Board } from './board.model';
 
 interface ColumnAttributes {
   id: string;
@@ -48,14 +47,3 @@ Column.init(
     tableName: 'columns',
   }
 );
-
-// Associations
-Column.belongsTo(Board, {
-  as: 'board',
-  foreignKey: 'boardId',
-  onDelete: 'CASCADE',
-});
-Board.hasMany(Column, {
-  foreignKey: 'boardId',
-  as: 'columns'
-});

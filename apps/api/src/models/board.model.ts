@@ -1,7 +1,6 @@
 import { DataTypes, Optional } from 'sequelize';
 import { Model } from 'sequelize';
 import { sequelize } from '../config/database';
-import { User } from './user.model';
 
 interface BoardAttributes {
   id: string;
@@ -42,7 +41,3 @@ Board.init(
     tableName: 'boards',
   }
 );
-
-// Associations
-Board.belongsTo(User, { foreignKey: 'ownerId', as: 'owner' });
-User.hasMany(Board, { foreignKey: 'ownerId', as: 'boards' });
