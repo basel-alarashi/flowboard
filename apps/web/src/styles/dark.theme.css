@@ -13,4 +13,5 @@
     --task-card-bg: var(--secondary-blue-a);
     --task-card-fg: var(--primary-brand);
     --task-card-hover: var(--secondary-blue);
+    --selected-day-bg: var(--secondary-purple-a);
 }

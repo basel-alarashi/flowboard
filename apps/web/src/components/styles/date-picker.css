@@ -1,0 +1,148 @@
+.date-picker-container {
+    width: 100%;
+    background-color: var(--body-bg);
+    color: var(--body-fg);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+}
+
+.date-picker-trigger {
+    width: 100%;
+    padding: var(--padding-1) var(--padding-2);
+    background-color: transparent;
+    color: inherit;
+    border: 1px ridge var(--input-placeholder);
+    border-radius: var(--radius-2);
+    text-align: left;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    transition: border-color 0.3s ease-out,
+        color 0.3s ease-out,
+        background-color 0.3s ease-out,
+        box-shadow 0.3s ease-out;
+    cursor: pointer;
+}
+
+.date-picker-trigger:hover {
+    border-color: var(--task-card-bg);
+    background-color: var(--link-hover);
+}
+
+.date-picker-trigger span {
+    font-size: var(--small);
+    color: var(--input-placeholder);
+}
+
+.date-picker-trigger span.chosen {
+    color: var(--login-fg);
+}
+
+.date-picker-backdrop {
+    position: fixed;
+    top: 0;
+    right: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 10;
+}
+
+.date-picker {
+    position: absolute;
+    top: calc(100% + var(--padding-1));
+    left: 0;
+    padding: var(--padding-3) 0;
+    z-index: 20;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    background-color: var(--body-bg);
+    color: var(--body-fg);
+    border-radius: var(--radius-2);
+    box-shadow: 0 0 25px -5px var(--layout-border),
+        0 0 10px -5px var(--link-hover);
+}
+
+.date-picker-clear {
+    width: calc(100% - var(--padding-4));
+    margin-top: var(--padding-1);
+    padding: var(--padding-1) var(--padding-3);
+    font-size: var(--small);
+    background-color: transparent;
+    color: var(--secondary-red);
+    outline: none;
+    border: 1px solid var(--secondary-red);
+    border-radius: var(--radius-1);
+    transition: background-color 0.3s ease-out, color .3s ease-out;
+    cursor: pointer;
+}
+
+.date-picker-clear:hover {
+    background-color: var(--secondary-red);
+    color: var(--white-100);
+}
+
+/* DAY PICKER STYLES */
+.rdp-month_caption {
+    padding: 0 var(--padding-3);
+    border-bottom: 1px ridge var(--layout-border);
+}
+
+.rdp-month_grid {
+    display: flex;
+    flex-direction: column;
+    padding: var(--padding-2);
+}
+
+.rdp-weekdays {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.rdp-weekday {
+    color: var(--tooltip-bg);
+    padding: var(--padding-2);
+}
+
+.rdp-nav {
+    padding: var(--semi-padding);
+    gap: var(--semi-padding);
+}
+
+.rdp-nav button {
+    border-radius: 50%;
+    transition: background-color .3s ease-out;
+}
+
+.rdp-day_button {
+    border-radius: var(--radius-1);
+    transition: background-color .3s ease-out;
+}
+
+.rdp-nav button:hover,
+.rdp-day_button:hover {
+    background-color: var(--link-hover);
+}
+
+.rdp-chevron {
+    fill: var(--selected-day-bg);
+}
+
+.rdp-selected .rdp-day_button {
+    border: none;
+    color: var(--body-fg);
+    background-color: var(--selected-day-bg);
+    font-weight: 500;
+}
+
+.rdp-outside .rdp-day_button:hover {
+    background-color: var(--body-bg);
+    cursor: auto;
+}
+
+.rdp-today:not(.rdp-outside) {
+    color: var(--selected-day-bg);
+}

@@ -7,6 +7,35 @@ import { ProtectedRoute } from './ProtectedRoute';
 import Home from './pages/auth/Home';
 import BoardPage from './pages/kanban/BoardPage';
 import Boards from './pages/kanban/Boards';
+import { Select } from './components/ui/Select';
+import { useState } from 'react';
+import { DatePicker } from './components/ui/DatePicker';
+
+const Dashboard = () => {
+  const [value, setValue] = useState('Third');
+  const [date, setDate] = useState<Date | null>(new Date);
+  return (
+    <div>
+      Dashboard
+      <Select
+        value={value}
+        onChange={(newValue) => setValue(newValue)}
+        placeholder='Select an item'
+        customStyles={{ marginTop: 12 }}
+        options={[
+          { label: 'First', value: '1' },
+          { label: 'Second', value: '2' },
+          { label: 'Third', value: '3' }
+        ]} />
+      <DatePicker
+        placeholder='Choose a date'
+        value={date}
+        customStyles={{ marginTop: 12 }}
+        minDate={new Date('03-02-2026')}
+        onChange={(newDate) => setDate(newDate)} />
+    </div>
+  );
+};
 
 export const routes = [
   {
@@ -45,7 +74,7 @@ export const routes = [
       },
       {
         path: '/dashboard',
-        element: <div>Dashboard</div>
+        element: <Dashboard />
       },
       {
         path: '/boards/:boardId',

@@ -15,7 +15,13 @@
     "@dnd-kit/utilities": "^3.2.2",
     "@flowboard/shared": "file:../../packages/shared",
     "@tanstack/react-query": "^5.90.20",
+    "@tiptap/extension-placeholder": "^3.20.0",
+    "@tiptap/react": "^3.20.0",
+    "@tiptap/starter-kit": "^3.20.0",
+    "date-fns": "^4.1.0",
+    "framer-motion": "^12.34.2",
     "react": "^19.2.0",
+    "react-day-picker": "^9.13.2",
     "react-dom": "^19.2.0",
     "react-router": "^7.13.0",
     "react-router-dom": "^7.13.0"
