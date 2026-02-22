@@ -10,10 +10,13 @@ import Boards from './pages/kanban/Boards';
 import { Select } from './components/ui/Select';
 import { useState } from 'react';
 import { DatePicker } from './components/ui/DatePicker';
+import { RichTextEditor } from './components/ui/RichTextEditor';
 
 const Dashboard = () => {
-  const [value, setValue] = useState('Third');
+  const [value, setValue] = useState<string>('Third');
   const [date, setDate] = useState<Date | null>(new Date);
+  const [description, setDescription] = useState<string>('');
+
   return (
     <div>
       Dashboard
@@ -33,6 +36,11 @@ const Dashboard = () => {
         customStyles={{ marginTop: 12 }}
         minDate={new Date('03-02-2026')}
         onChange={(newDate) => setDate(newDate)} />
+      <RichTextEditor
+        placeholder='Enter a description (optional)' 
+        style={{ marginTop: 12 }}
+        value={description}
+        onChange={(desc) => setDescription(desc)} />
     </div>
   );
 };

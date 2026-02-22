@@ -1,0 +1,124 @@
+:root {
+    --editor-border: var(--input-placeholder);
+}
+
+.editor-wrapper {
+    border-radius: var(--radius-2);
+    border: 1px ridge var(--editor-border);
+    transition: border-color .3s ease-out;
+}
+
+.editor-wrapper:hover {
+    --editor-border: var(--task-card-bg);
+}
+
+.editor-toolbar {
+    display: flex;
+    gap: var(--padding-1);
+    padding: var(--padding-2);
+    background-color: var(--layout-border);
+    border-bottom: 1px ridge var(--editor-border);
+    border-radius: var(--radius-2) var(--radius-2) 0 0;
+    transition: border-color .3s ease-out;
+}
+
+.editor-toolbar-btn {
+    font-family: 'Times New Roman', Times, serif;
+    padding: var(--padding-1) var(--padding-2);
+    border-radius: var(--radius-1);
+    font-size: var(--small);
+    font-weight: 500;
+    outline: none;
+    border: 1px ridge var(--input-placeholder);
+    background-color: transparent;
+    color: var(--body-fg);
+    cursor: pointer;
+}
+
+.editor-toolbar-btn:hover {
+    background-color: var(--link-hover);
+}
+
+.editor-toolbar-btn.selected {
+    background-color: var(--layout-border);
+}
+
+.editor-text {
+  color: var(--body-fg);
+  max-width: 65ch;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  min-height: 120px;
+  max-height: var(--rich-text-height);
+  max-width: none;
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+  overflow-y: auto;
+}
+
+.editor-text p,
+.editor-text ul,
+.editor-text ol,
+.editor-text blockquote {
+  margin-top: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.editor-text h1 {
+  font-size: 1.5rem;
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  font-weight: 800;
+}
+
+.editor-text h2 {
+  font-size: 1.25rem;
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  font-weight: 700;
+}
+
+.editor-text h3 {
+  font-size: 1.125rem;
+  margin-top: 1.25rem;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.editor-text h4 {
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.editor-text img {
+  margin-top: 1.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.editor-text a {
+  text-decoration: underline;
+}
+
+.editor-text strong {
+  font-weight: 600;
+}
+
+.editor-text ul,
+.editor-text ol {
+  padding-left: 1.25rem;
+}
+
+.editor-text li {
+  margin-top: 0.25rem;
+  margin-bottom: 0.25rem;
+}
+
+.editor-text:focus {
+  outline: 2px solid transparent;
+  outline-offset: 2px;
+}
+
+.editor-content {
+    padding: var(--padding-3);
+}
