@@ -4,12 +4,19 @@ import type { RegisterRequestDTO, ApiResponse, AuthResponseDTO } from '@flowboar
 import { User } from '../../models/user.model';
 import { AuthenticatedRequest } from '../../middlewares/auth.middleware';
 import { asyncHandler } from '../../utils/async-handler';
+import type { RegisterRequest, LoginRequest } from '../../validation';
 
 export const register = asyncHandler(async (
-  req: Request<{}, {}, RegisterRequestDTO>,
+  req: Request<{}, {}, RegisterRequest>,
   res: Response<ApiResponse<null>>
 ) => {
-  await registerUser(req.body);
+  const { email, name, password } = req.body;
+  
+  await registerUser({
+    email,
+    name,
+    password,
+  });
 
   res.status(201).json({
     success: true,
@@ -18,14 +25,10 @@ export const register = asyncHandler(async (
 });
 
 export const login = asyncHandler(async (
-  req: Request,
+  req: Request<{}, {}, LoginRequest>,
   res: Response<ApiResponse<AuthResponseDTO<User>>>
 ) => {
   const { email, password } = req.body;
-
-  if (!email || !password) {
-    throw new Error('Email and password are required');
-  }
 
   const data = await loginUser(email, password);
 

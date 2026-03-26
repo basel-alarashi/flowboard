@@ -4,7 +4,7 @@ import { getBoards, getBoard, createBoard, reorderColumns } from "./board.servic
 import { Response } from 'express';
 import type { Board } from "./board.types";
 import { asyncHandler } from "../../utils/async-handler";
-import { ValidationError } from "../../types/errors";
+import type { CreateBoardRequest } from "../../validation";
 
 export const getAll = asyncHandler(async (
     req: AuthenticatedRequest,
@@ -19,8 +19,8 @@ export const get = asyncHandler(async (
     req: AuthenticatedRequest,
     res: Response<ApiResponse<Board | null>>
 ) => {
-    const { id } = req.params;
-    const data = await getBoard(Array.isArray(id) ? id[0] : id);
+    const { id } = req.params as { id: string };
+    const data = await getBoard(id);
     res.json({ success: true, data });
 });
 
@@ -28,7 +28,7 @@ export const create = asyncHandler(async (
     req: AuthenticatedRequest,
     res: Response<ApiResponse<{ id: string, name: string }>>
 ) => {
-    const { name } = req.body;
+    const { name } = req.body as CreateBoardRequest;
     const ownerId = req.user!.userId;
     const data = await createBoard(name, ownerId);
     res.json({ success: true, data });
@@ -40,10 +40,6 @@ export const reorder = asyncHandler(async (
 ) => {
     const userId = req.user!.userId;
     const { boardId, columns } = req.body;
-
-    if (!boardId || !columns?.length) {
-        throw new ValidationError('boardId and columns are required');
-    }
 
     await reorderColumns(boardId, columns, userId);
     res.json({ success: true, data: null });

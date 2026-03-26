@@ -4,20 +4,16 @@ import { Response } from 'express';
 import { AuthenticatedRequest } from '../../middlewares/auth.middleware';
 import { createTask, getTask, moveTask, updateTask, deleteTask } from './task.service';
 import { asyncHandler } from "../../utils/async-handler";
-import { ValidationError } from "../../types/errors";
+import type { CreateTaskRequest, UpdateTaskRequest, MoveTaskRequest } from "../../validation";
 
 export const get = asyncHandler(async (req: AuthenticatedRequest, res: Response<ApiResponse<Task | null>>) => {
-    const { id } = req.params;
-    const data = await getTask(Array.isArray(id) ? id[0] : id);
+    const { id } = req.params as { id: string };
+    const data = await getTask(id);
     res.json({ success: true, data });
 });
 
 export const create = asyncHandler(async (req: AuthenticatedRequest, res: Response<ApiResponse<Task | null>>) => {
-    const { columnId, title, order, description, priority, dueDate, estimatedHours } = req.body;
-
-    if (!columnId || !title || typeof order !== 'number' || !priority) {
-        throw new ValidationError('columnId, title, order and priority are required');
-    }
+    const { columnId, title, order, description, priority, dueDate, estimatedHours, tags } = req.body as CreateTaskRequest;
 
     const data = await createTask({
         columnId,
@@ -26,18 +22,18 @@ export const create = asyncHandler(async (req: AuthenticatedRequest, res: Respon
         description,
         priority,
         dueDate,
-        estimatedHours
+        estimatedHours,
+        tags,
     }, req.user!.userId);
     res.json({ success: true, data });
 });
 
 export const update = asyncHandler(async (req: AuthenticatedRequest, res: Response<ApiResponse<Task | null>>) => {
-    const { id } = req.params;
-    const taskId = Array.isArray(id) ? id[0] : id;
+    const { id } = req.params as { id: string };
     const userId = req.user!.userId;
-    const { title, description, priority, dueDate, estimatedHours, tags } = req.body;
+    const { title, description, priority, dueDate, estimatedHours, tags } = req.body as UpdateTaskRequest;
 
-    const data = await updateTask(taskId, {
+    const data = await updateTask(id, {
         title,
         description,
         priority,
@@ -52,25 +48,19 @@ export const move = asyncHandler(async (
     req: AuthenticatedRequest,
     res: Response<ApiResponse<Task | null>>
 ) => {
-    const { id } = req.params;
-    const taskId = Array.isArray(id) ? id[0] : id;
+    const { id } = req.params as { id: string };
     const userId = req.user!.userId;
-    const { columnId, order } = req.body;
+    const { columnId, order } = req.body as MoveTaskRequest;
 
-    if (!columnId || typeof order !== 'number') {
-        throw new ValidationError('columnId and order are required');
-    }
-
-    const data = await moveTask(taskId, columnId, order, userId);
+    const data = await moveTask(id, columnId, order, userId);
     res.json({ success: true, data });
 });
 
 export const remove = asyncHandler(async (req: AuthenticatedRequest, res: Response<ApiResponse<null>>) => {
-    const { id } = req.params;
-    const taskId = Array.isArray(id) ? id[0] : id;
+    const { id } = req.params as { id: string };
     const userId = req.user!.userId;
 
-    await deleteTask(taskId, userId);
+    await deleteTask(id, userId);
 
     return res.status(204).json({ success: true, data: null });
 });
